@@ -402,3 +402,105 @@ details.sources .note { margin-top: 0.4rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ================= Refinements: mobile, accessibility, petting ================= */
+
+/* From My Kitchen: small, bounded mascot next to the title (never fills the callout) */
+.kitchen .kitchen-title, .kitchen h3 { display: flex; align-items: center; gap: 0.5rem; }
+svg.kitchen-mascot, .kitchen svg.kitchen-mascot {
+  width: 28px; height: 32px; min-width: 28px; max-width: 28px; flex: 0 0 28px;
+  image-rendering: pixelated;
+}
+.page-head .mascot-sm { width: 3.5rem; }
+@media (max-width: 30rem) { .page-head .mascot-sm { width: 2.75rem; } }
+
+/* Comfortable tap targets (~44px) */
+.backlink { display: inline-flex; align-items: center; min-height: 44px; }
+.chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 0.9rem; }
+.anchor { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; }
+.lesson-top a, .steps .learn a { display: inline-flex; align-items: center; min-height: 44px; }
+.steps .learn { margin-top: 0.2rem; }
+.site-foot li a { display: inline-flex; align-items: center; min-height: 44px; }
+details.sources li { margin-bottom: 0.15rem; }
+details.sources li a { display: inline-block; padding: 0.45rem 0; }
+details.sources > summary { min-height: 44px; display: flex; align-items: center; }
+@media (min-width: 52rem) { .mainnav a { min-height: 44px; } }
+
+/* Segmented controls: equal halves that wrap text instead of breaking rows */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; max-width: 30rem; }
+.seg span { min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; line-height: 1.25; }
+
+/* Home: Quick Start + philosophy */
+.quickstart { margin: 0.4rem 0 0.4rem; }
+.quickstart ol { padding-left: 1.4rem; margin: 0 0 0.8rem; }
+.quickstart li { margin-bottom: 0.6rem; }
+.quickstart li a { white-space: nowrap; }
+.motto { border-left: 4px solid var(--olive); padding-left: 0.9rem; color: var(--ink-soft); }
+
+/* Pet the Startergotchi */
+.device-screen { position: relative; overflow: hidden; }
+.pet-btn {
+  display: block; margin: 0.8rem auto 0.4rem; padding: 0.2rem; border: 0; background: none;
+  cursor: pointer; border-radius: 0.6rem; line-height: 0; -webkit-tap-highlight-color: transparent;
+}
+.pet-btn .mascot { margin: 0; }
+.pet-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.mascot .joy-eyes { display: none; }
+.pet-btn.is-happy .mascot .eyes { display: none; }
+.pet-btn.is-happy .mascot .joy-eyes { display: inline; }
+.hearts { position: absolute; inset: 0; pointer-events: none; }
+.heart {
+  position: absolute; width: 14px; height: 14px; fill: var(--crust);
+  shape-rendering: crispEdges; opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pet-btn.is-happy .mascot { animation: pet-hop 420ms ease-out; }
+  @keyframes pet-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+  .heart { animation: heart-float 1100ms ease-out forwards; }
+  @keyframes heart-float {
+    0% { opacity: 0; transform: translateY(6px) scale(0.8); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-34px) scale(1); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart.show { opacity: 1; }
+}
+
+/* Emergency Room: photo references inside cards */
+.photo-ref { margin: 0.55rem 0 0; font-family: var(--round); font-size: 0.95rem; font-weight: 700; }
+.photo-ref a { display: inline-flex; align-items: center; min-height: 44px; }
+.photo-ref .note { font-weight: 500; font-size: 0.85rem; }
+.triage p.photo-ref { margin-top: 0.3rem; }
+
+/* Recipe ingredient checkboxes (optional, JS-added) */
+.ing-label { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; cursor: pointer; margin: -0.55rem 0; }
+.ing-label input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--olive); cursor: pointer; }
+tr.is-checked th .ing-text, tr.is-checked td { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--ink-soft); }
+
+/* Keep screen awake toggle */
+.wake-btn {
+  font-family: var(--round); font-weight: 800; font-size: 1rem; min-height: 44px;
+  background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 0.7rem;
+  padding: 0.45rem 0.9rem; cursor: pointer;
+}
+.wake-btn[aria-pressed="true"] { background: var(--ink); color: var(--lcd); }
+.wake-btn[aria-pressed="true"]::before { content: "✓ "; }
+.print-btn { min-height: 44px; }
+
+@media print {
+  .ing-label input, .wake-btn, .pet-btn + .hearts { display: none !important; }
+  tr.is-checked th .ing-text, tr.is-checked td { text-decoration: none; color: #000; }
+  .ing-label { margin: 0; min-height: 0; }
+}
+.brand { min-height: 44px; }
+details.sources li a { padding: 0.6rem 0; }
+.quickstart li a { display: inline-block; padding: 0.6rem 0; }
+.quickstart .body > p a { display: inline-block; padding: 0.6rem 0; }
+@media (max-width: 24rem) {
+  th, td { padding: 0.5rem 0.55rem; }
+  .seg span { font-size: 0.92rem; padding: 0.45rem 0.45rem; }
+  .table-wrap caption { padding: 0.6rem 0.55rem 0.25rem; }
+}
+.photo-ref a { display: inline-block; padding: 0.55rem 0; min-height: 0; }
+.photo-ref .src { font-weight: 500; font-size: 0.85rem; }
